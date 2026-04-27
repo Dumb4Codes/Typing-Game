@@ -1,0 +1,420 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════
+   THEME TOKENS — applied to <html data-theme="...">
+   so the ENTIRE page background and all colors update at once.
+
+   DEFAULT (no data-theme / data-theme="light"):
+     Clean light design — #f5f5f5 bg, blue accent & cursor,
+     soft-red errors, dark-on-light text.
+═══════════════════════════════════════════════════════════════ */
+
+/* ─── DEFAULT / LIGHT ───────────────────────────────────────── */
+html,
+html[data-theme="light"] {
+  --bg:           #f5f5f5;
+  --bg2:          #ebebeb;
+  --surface:      #ebebeb;
+  --border:       #d6d6d6;
+  --text:         #2f2f2f;
+  --sub:          #aaaaaa;
+  --correct:      #1a1a1a;      /* typed-correct → near-black  */
+  --incorrect:    #ff4d4f;      /* typed-wrong   → soft red    */
+  --cursor:       #4f7cff;      /* caret & active highlight    */
+  --accent:       #4f7cff;
+  --active-bg:    rgba(79, 124, 255, 0.12);  /* current-char bg */
+}
+
+/* ─── DARK ──────────────────────────────────────────────────── */
+html[data-theme="dark"] {
+  --bg:           #323437;
+  --bg2:          #2c2e31;
+  --surface:      #2c2e31;
+  --border:       #3a3c3f;
+  --text:         #d1d0c5;
+  --sub:          #646669;
+  --correct:      #d1d0c5;
+  --incorrect:    #ca4754;
+  --cursor:       #e2b714;
+  --accent:       #e2b714;
+  --active-bg:    rgba(226, 183, 20, 0.15);
+}
+
+/* ─── NEON ──────────────────────────────────────────────────── */
+html[data-theme="neon"] {
+  --bg:           #0a0a0a;
+  --bg2:          #111;
+  --surface:      #111;
+  --border:       #1f1f1f;
+  --text:         #39ff14;
+  --sub:          #1a4d12;
+  --correct:      #39ff14;
+  --incorrect:    #ff0044;
+  --cursor:       #39ff14;
+  --accent:       #00e5ff;
+  --active-bg:    rgba(57, 255, 20, 0.12);
+}
+
+/* ─── OCEAN ─────────────────────────────────────────────────── */
+html[data-theme="ocean"] {
+  --bg:           #07111f;
+  --bg2:          #0c1e30;
+  --surface:      #0c1e30;
+  --border:       #132b40;
+  --text:         #a8d8f0;
+  --sub:          #1a3a54;
+  --correct:      #a8d8f0;
+  --incorrect:    #ff6b6b;
+  --cursor:       #38c8e8;
+  --accent:       #38c8e8;
+  --active-bg:    rgba(56, 200, 232, 0.15);
+}
+
+/* ─── SUNSET ────────────────────────────────────────────────── */
+html[data-theme="sunset"] {
+  --bg:           #12071e;
+  --bg2:          #1c0f2e;
+  --surface:      #1c0f2e;
+  --border:       #2d1b44;
+  --text:         #f0c8a0;
+  --sub:          #4a2860;
+  --correct:      #f0c8a0;
+  --incorrect:    #ff5f8f;
+  --cursor:       #ffb347;
+  --accent:       #ffb347;
+  --active-bg:    rgba(255, 179, 71, 0.15);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RESET / BASE
+═══════════════════════════════════════════════════════════════ */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    height: 100%;
+    background-color: var(--bg);
+    color: var(--text);
+    transition: background-color 0.25s ease, color 0.25s ease;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100%;
+    background-color: var(--bg);
+    font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code',
+                 ui-monospace, SFMono-Regular, monospace;
+  }
+
+  #root {
+    min-height: 100vh;
+    background-color: var(--bg);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   LAYOUT SHELL
+═══════════════════════════════════════════════════════════════ */
+
+.app-shell {
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Vertical centering — push stage to true center */
+  justify-content: center;
+  padding: 2.5rem 2rem 4rem;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* ─── Header ────────────────────────────────────────────────── */
+.app-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.25rem 2rem;
+}
+
+.logo-icon {
+  font-size: 1.3rem;
+  color: var(--accent);
+}
+
+.logo-text {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+/* ─── Toolbar ───────────────────────────────────────────────── */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: var(--bg2);
+  border-radius: 12px;
+  padding: 0.4rem 0.7rem;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.tb-group {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+}
+
+.tb-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--border);
+  margin: 0 0.45rem;
+}
+
+.tb-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+  border: none;
+  background: transparent;
+  color: var(--sub);
+  cursor: pointer;
+  font-family: inherit;
+  transition: color 0.15s, background 0.15s;
+  white-space: nowrap;
+}
+
+.tb-btn:hover { color: var(--text); background: var(--border); }
+
+.tb-active {
+  color: var(--accent) !important;
+  background: transparent !important;
+}
+
+.tb-icon {
+  font-size: 0.68rem;
+  font-style: normal;
+  opacity: 0.75;
+}
+
+/* Theme dot swatch */
+.theme-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.td-dark   { background: #e2b714; }
+.td-light  { background: #4f7cff; }
+.td-neon   { background: #39ff14; }
+.td-ocean  { background: #38c8e8; }
+.td-sunset { background: #ffb347; }
+
+/* ═══════════════════════════════════════════════════════════════
+   STAGE (main typing area)
+═══════════════════════════════════════════════════════════════ */
+
+.stage {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 0 20px;
+}
+
+/* ─── Timer + live stats row ────────────────────────────────── */
+.timer-line {
+  display: flex;
+  align-items: baseline;
+  gap: 1.6rem;
+}
+
+.timer-num {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  min-width: 2.5ch;
+}
+
+.live-row {
+  display: flex;
+  gap: 1.4rem;
+  align-items: baseline;
+}
+
+.chip { display: flex; flex-direction: column; align-items: flex-start; }
+
+.chip-val {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.chip-label {
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sub);
+  margin-top: 3px;
+}
+
+/* ─── Words area ────────────────────────────────────────────── */
+.words-area {
+  width: 100%;
+  overflow: hidden;
+}
+
+/* ─── Words text ────────────────────────────────────────────── */
+/*
+ * KEY SIZING:
+ *  font-size:   36px  (2.25rem) — clear, large, readable
+ *  line-height: 1.8            — generous row spacing
+ *  letter-spacing: 0.5px       — slight openness
+ *  Clamp to 3 visible rows     — stable, Monkeytype-style
+ */
+.words-text {
+  font-size: 2.25rem;
+  line-height: 1.8;
+  letter-spacing: 0.5px;
+  max-height: calc(2.25rem * 1.8 * 3);
+  overflow: hidden;
+  user-select: none;
+  word-spacing: 0.1em;
+}
+
+/* ─── Restart row ───────────────────────────────────────────── */
+.restart-line {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.hint-text {
+  font-size: 0.63rem;
+  letter-spacing: 0.1em;
+  color: var(--sub);
+  text-transform: lowercase;
+}
+
+/* ─── Results ───────────────────────────────────────────────── */
+.results-panel {
+  margin-top: 3rem;
+  width: 100%;
+  max-width: 900px;
+  padding: 0 20px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CHARACTER STATES
+═══════════════════════════════════════════════════════════════ */
+
+/* Already typed correctly */
+.ch-correct {
+  color: var(--correct);
+}
+
+/* Already typed incorrectly */
+.ch-incorrect {
+  color: var(--incorrect);
+}
+
+/* Incorrect space — keep position, show underline */
+.ch-incorrect-space {
+  color: var(--sub);
+  text-decoration: underline;
+  text-decoration-color: var(--incorrect);
+  text-decoration-style: wavy;
+  text-underline-offset: 3px;
+}
+
+/* NOT yet typed */
+.ch-untyped {
+  color: var(--sub);
+}
+
+/* ─── ACTIVE CHARACTER — the char at the cursor position ──────
+   Soft blue background pill behind the letter.
+   Uses --active-bg so every theme can tune it independently.
+──────────────────────────────────────────────────────────────── */
+.ch-active {
+  color: var(--sub);                 /* same as untyped — not typed yet */
+  background-color: var(--active-bg);
+  border-radius: 2px;
+  /* tiny padding to make the bg visible without shifting layout */
+  padding: 0 1px;
+  margin: 0 -1px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   INLINE CARET
+═══════════════════════════════════════════════════════════════ */
+
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.15em;
+  background-color: var(--cursor);
+  border-radius: 1px;
+  vertical-align: text-bottom;
+  margin-right: -1px;
+  position: relative;
+  top: 0.05em;
+}
+
+@keyframes caret-blink {
+  0%,  49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.caret--idle   { animation: caret-blink 1s step-start infinite; }
+.caret--typing { animation: none; opacity: 1; }
+.caret--done   { opacity: 0; animation: none; }
+
+/* ═══════════════════════════════════════════════════════════════
+   RESTART BUTTON
+═══════════════════════════════════════════════════════════════ */
+
+.restart-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--sub);
+  cursor: pointer;
+  font-family: inherit;
+  transition: color 0.15s, background 0.15s;
+}
+
+.restart-btn:hover {
+  color: var(--text);
+  background: var(--border);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SCROLLBAR
+═══════════════════════════════════════════════════════════════ */
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
